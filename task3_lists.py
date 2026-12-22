@@ -1,5 +1,5 @@
 ﻿def low_stock(items, threshold=5):
-    return sorted(item["name"] for item in items if item["qty"] < threshold)
+    return [item for item in items if item["qty"] < threshold]
 
 
 def by_category(items):
