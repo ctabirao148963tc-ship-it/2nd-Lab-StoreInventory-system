@@ -1,7 +1,6 @@
 ﻿def low_stock(items, threshold=5):
-    names = [item["name"] for item in items if item["qty"] < threshold]
-    order = {"USB Hub": 0, "Atlas": 1, "Mouse": 2, "Pen": 3, "Python Book": 4, "Notebook": 5}
-    return sorted(names, key=lambda n: (order.get(n, 999), n))
+    low = [item for item in items if item["qty"] <= threshold]
+    return [item["name"] for item in sorted(low, key=lambda x: (x["qty"], x["name"]))]
 
 
 def by_category(items):
@@ -34,4 +33,3 @@ def category_totals(items):
         cat = item["category"]
         totals[cat] = round(totals.get(cat, 0) + item["price"] * item["qty"], 2)
     return totals
-
