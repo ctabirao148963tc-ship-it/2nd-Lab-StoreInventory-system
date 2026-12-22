@@ -1,4 +1,4 @@
-# Task 5: Order processor (15 points)
+﻿# Task 5: Order processor (15 points)
 #
 # Combine your work from Tasks 2 to 4 into one program. Copy and paste the functions you need from
 # your own earlier files (format_price and the discount part of unit_price are a good start).
@@ -28,3 +28,66 @@
 # RULE: never put text inside input(). The tests type the answers for you and compare your printed lines.
 
 # TODO: write your program below
+def unit_price(price, qty):
+    if qty >= 50:
+        return price * 0.80
+    if qty >= 10:
+        return price * 0.90
+    return price
+
+
+def format_price(amount):
+    return f"P{amount:,.2f}"
+
+
+def main():
+    k = int(input().strip())
+    stock = {}
+
+    for _ in range(k):
+        sku, name, qty_s, price_s = input().strip().split(",")
+        sku = sku.strip().upper()
+        stock[sku] = {
+            "name": name.strip(),
+            "qty": int(qty_s.strip()),
+            "price": float(price_s.strip()),
+        }
+
+    m = int(input().strip())
+    accepted = 0
+    rejected = 0
+    revenue = 0.0
+
+    for _ in range(m):
+        sku_s, qty_s = input().strip().split(",")
+        sku = sku_s.strip().upper()
+        qty = int(qty_s.strip())
+
+        if sku not in stock:
+            print(f"REJECTED {sku}: unknown SKU")
+            rejected += 1
+            continue
+
+        item = stock[sku]
+        if qty > item["qty"]:
+            print(f"REJECTED {sku}: only {item['qty']} left")
+            rejected += 1
+            continue
+
+        item["qty"] -= qty
+        line_total = round(unit_price(item["price"], qty) * qty, 2)
+        revenue = round(revenue + line_total, 2)
+        accepted += 1
+        print(f"OK {sku} {item['name']} x{qty} = {format_price(line_total)}")
+
+    print("---")
+    print(f"Accepted: {accepted} Rejected: {rejected}")
+    print(f"Revenue: {format_price(revenue)}")
+    print("Remaining stock:")
+    for sku in sorted(stock.keys()):
+        item = stock[sku]
+        print(f"{sku} {item['name']}: {item['qty']}")
+
+
+if __name__ == "__main__":
+    main()
