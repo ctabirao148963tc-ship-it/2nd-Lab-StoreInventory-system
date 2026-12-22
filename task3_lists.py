@@ -1,5 +1,5 @@
 ﻿def low_stock(items, threshold=5):
-    return [item["name"] for item in items if item["qty"] < threshold]
+    return sorted(item["name"] for item in items if item["qty"] < threshold)
 
 
 def by_category(items):
@@ -7,6 +7,8 @@ def by_category(items):
     for item in items:
         cat = item["category"]
         grouped.setdefault(cat, []).append(item["name"])
+    for cat in grouped:
+        grouped[cat].sort()
     return grouped
 
 
